@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "author": "دعاء عقيد حسين حسين",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -243, "left": -170, "attrs": {} },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -249.6,
+      "left": -331.16,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -306.9,
+      "left": 42.6,
+      "attrs": { "temperature": "5", "humidity": "44.5" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -226, "left": 156.7, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -234, "left": 378.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -111.25,
+      "left": -67.2,
+      "attrs": { "value": "4700" }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp1",
+      "top": -241.13,
+      "left": -101.52,
+      "attrs": { "temperature": "5" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw2", "top": -226, "left": 281.5, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -111.25,
+      "left": 134.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -189.6,
+      "left": 414.6,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bb1:7t.d", "esp:4", "green", [ "v0", "h-115.2", "v57.6" ] ],
+    [ "bb1:6t.b", "bb1:tn.2", "green", [ "v0" ] ],
+    [ "bb1:tp.1", "esp:3V3", "red", [ "v-47.7", "h-231.2", "v57.6" ] ],
+    [ "bb1:22t.b", "bb1:tp.15", "blue", [ "v0" ] ],
+    [ "bb1:23t.d", "esp:15", "green", [ "v0" ] ],
+    [ "bb1:25t.c", "bb1:tn.22", "green", [ "v0" ] ],
+    [ "bb1:34t.c", "esp:18", "blue", [ "v0" ] ],
+    [ "bb1:33t.b", "bb1:tn.25", "green", [ "v0" ] ],
+    [ "bb1:47t.c", "esp:19", "gold", [ "v0" ] ],
+    [ "bb1:46t.b", "bb1:tn.35", "green", [ "v0" ] ],
+    [ "bb1:15b.g", "bb1:tp.11", "green", [ "v0" ] ],
+    [ "bb1:9b.g", "bb1:7t.c", "green", [ "v0" ] ],
+    [ "bb1:8t.b", "bb1:tp.7", "gold", [ "v0" ] ],
+    [ "bb1:30b.i", "esp:23", "green", [ "v105.6", "h-355.2", "v-220.8" ] ],
+    [ "bb1:36b.i", "bb1:58t.c", "green", [ "v0" ] ],
+    [ "bb1:57t.b", "bb1:tn.45", "green", [ "v0" ] ],
+    [ "bb1:62b.i", "bb1:tn.50", "green", [ "v0" ] ],
+    [ "bb1:63b.j", "esp:22", "green", [ "v124.8", "h-633.6", "v-240" ] ],
+    [ "bb1:tn.1", "esp:GND.2", "black", [ "v0" ] ],
+    [ "dht1:VCC", "bb1:22t.a", "", [ "$bb" ] ],
+    [ "dht1:SDA", "bb1:23t.a", "", [ "$bb" ] ],
+    [ "dht1:NC", "bb1:24t.a", "", [ "$bb" ] ],
+    [ "dht1:GND", "bb1:25t.a", "", [ "$bb" ] ],
+    [ "led1:A", "bb1:58t.a", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:57t.a", "", [ "$bb" ] ],
+    [ "r1:1", "bb1:9b.h", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:15b.h", "", [ "$bb" ] ],
+    [ "sw2:1", "bb1:46t.a", "", [ "$bb" ] ],
+    [ "sw2:2", "bb1:47t.a", "", [ "$bb" ] ],
+    [ "sw2:3", "bb1:48t.a", "", [ "$bb" ] ],
+    [ "r2:1", "bb1:30b.h", "", [ "$bb" ] ],
+    [ "r2:2", "bb1:36b.h", "", [ "$bb" ] ],
+    [ "bz1:1", "bb1:62b.h", "", [ "$bb" ] ],
+    [ "bz1:2", "bb1:63b.h", "", [ "$bb" ] ],
+    [ "temp1:GND", "bb1:6t.a", "", [ "$bb" ] ],
+    [ "temp1:DQ", "bb1:7t.a", "", [ "$bb" ] ],
+    [ "temp1:VCC", "bb1:8t.a", "", [ "$bb" ] ],
+    [ "sw1:1", "bb1:33t.a", "", [ "$bb" ] ],
+    [ "sw1:2", "bb1:34t.a", "", [ "$bb" ] ],
+    [ "sw1:3", "bb1:35t.a", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
