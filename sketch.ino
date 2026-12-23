@@ -1,4 +1,4 @@
-// BLYNK INTEGRATION - added for the ESP32 / Wokwi prototype
+// BLYNK + MQTT (Node-RED) INTEGRATION - ESP32 / Wokwi prototype
 #define BLYNK_TEMPLATE_ID "TMPL6tMnA1Aa0"
 #define BLYNK_TEMPLATE_NAME "Smart Medical Refrigerator"
 #if __has_include("secrets.h")
@@ -14,6 +14,7 @@
 #include <freertos/task.h>
 #include <WiFi.h>
 #include <BlynkSimpleEsp32_SSL.h>
+#include <PubSubClient.h>
 #include <DHT.h>
 #include <OneWire.h>
 #include <DallasTemperature.h>
@@ -62,15 +63,12 @@ const int POWER_FAILURE_LEVEL = LOW;
 const int BUZZER_FREQUENCY = 1000;
 
 // Sensor reading interval
-
 const unsigned long READ_INTERVAL = 2000;
 
 // Switch monitoring interval
-
 const unsigned long SWITCH_INTERVAL = 50;
 
 // Door grace period (30 seconds)
-
 const unsigned long DOOR_GRACE_PERIOD = 30000;
 
 unsigned long previousMillis = 0;
@@ -92,9 +90,6 @@ int powerState = HIGH;
 bool doorOpen = false;
 bool powerFailure = false;
 
-
-// Additional shared sensor readings and alarm states for Blynk.
-// Local monitoring remains independent from the cloud connection.
 float temperature = NAN;
 float humidity = NAN;
 float dsTemp = NAN;
@@ -107,14 +102,14 @@ bool temperatureAlarm = false;
 bool systemAlarm = false;
 bool sensorReady = false;
 
-// DS18B20 conversion will run without blocking door/power monitoring.
+// DS18B20 conversion runs without blocking door/power monitoring.
 const unsigned long DS_CONVERSION_TIME = 750;
 unsigned long conversionStartTime = 0;
 bool conversionPending = false;
 bool alarmOutput = false;
 
 // ==========================================
-// BLYNK CONNECTION CONFIGURATION (ADDED)
+// BLYNK CONNECTION CONFIGURATION
 // ==========================================
 
 const char WIFI_SSID[] = "Wokwi-GUEST";
@@ -123,7 +118,19 @@ const char BLYNK_SERVER[] = "sgp1.blynk.cloud";
 const uint16_t BLYNK_PORT = 443;
 const unsigned long RECONNECT_INTERVAL = 10000;
 const unsigned long TELEMETRY_INTERVAL = 10000; // demo; use 180000 for long sessions
-const unsigned long SEND_INTERVAL = 200;       // at most 5 outgoing updates/sec
+const unsigned long SEND_INTERVAL = 200;        // at most 5 outgoing updates/sec
+
+// ==========================================
+// MQTT CONFIGURATION (Node-RED)
+// ==========================================
+// IMPORTANT: change the topic and client id to your own unique names.
+// The topic must be EXACTLY the same in the Node-RED "mqtt in" node.
+
+const char MQTT_BROKER[] = "broker.hivemq.com";
+const uint16_t MQTT_PORT = 1883;
+const char MQTT_TOPIC[] = "fridge-project-2026/FRIDGE_001/sensors";
+const char MQTT_CLIENT_ID[] = "fridge-esp32-001-x7k2";
+const unsigned long MQTT_INTERVAL = 2000;
 
 // A shared snapshot safely transfers readings from the local loop
 // to the network task without blocking the alarm system.
@@ -157,6 +164,7 @@ enum EventBit : uint8_t {
 
 uint8_t pendingEvents = 0;
 bool hadAlarm = false;
+
 // Explicit declarations for Arduino's sketch preprocessor.
 void networkTask(void* parameter);
 void applyLocalAlarm();
@@ -174,8 +182,6 @@ void setup() {
 
   Serial.begin(115200);
 
-  // Initialize sensors
-
   dht.begin();
 
   dsSensors.begin();
@@ -183,12 +189,8 @@ void setup() {
   // Let conversion run asynchronously while switches are monitored.
   dsSensors.setWaitForConversion(false);
 
-  // Initialize switches
-
   pinMode(DOOR_PIN, INPUT_PULLUP);
   pinMode(POWER_PIN, INPUT_PULLUP);
-
-  // Initialize outputs
 
   pinMode(LED_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
@@ -207,15 +209,15 @@ void setup() {
   Serial.println("Door monitoring enabled");
   Serial.println("Power monitoring enabled");
 
-  // Start the first sensor conversion and switch check immediately.
   previousMillis = millis() - READ_INTERVAL;
   previousSwitchMillis = millis() - SWITCH_INTERVAL;
 
-  // Keep WiFi / Blynk on a separate ESP32 task so connection delays do not
-  // stop the local alarm or the door timer.
   if (strcmp(BLYNK_AUTH_TOKEN, "YOUR_AUTH_TOKEN") == 0) {
-    Serial.println("[Cloud] Add your private Auth Token to enable Blynk.");
-  } else if (xTaskCreate(networkTask, "BlynkNetwork", 12288, NULL, 1, NULL) != pdPASS) {
+    Serial.println("[Cloud] No Blynk token: Blynk disabled, MQTT still runs.");
+  }
+
+  // Network task (Wi-Fi, MQTT, and Blynk if a token exists).
+  if (xTaskCreate(networkTask, "BlynkNetwork", 16384, NULL, 1, NULL) != pdPASS) {
     Serial.println("[Cloud] Could not start network task; local monitoring continues.");
   }
 }
@@ -232,8 +234,7 @@ void loop() {
 
 
   // --------------------------------------
-  // A. READ DOOR AND POWER SWITCHES
-  // Every 50 milliseconds
+  // A. READ DOOR AND POWER SWITCHES (50 ms)
   // --------------------------------------
 
   if (currentMillis - previousSwitchMillis >= SWITCH_INTERVAL) {
@@ -284,8 +285,6 @@ void loop() {
   // C. READ SENSORS EVERY 2 SECONDS
   // --------------------------------------
 
-  // Start a conversion every 2 seconds, then read it after 750 ms.
-  // This avoids waiting inside requestTemperatures().
   if (!conversionPending && currentMillis - previousMillis >= READ_INTERVAL) {
 
     previousMillis = currentMillis;
@@ -299,26 +298,15 @@ void loop() {
 
     conversionPending = false;
 
-    // --------------------------------------
     // D. READ DHT22
-    // --------------------------------------
-
     temperature = dht.readTemperature();
 
     humidity = dht.readHumidity();
 
-
-    // --------------------------------------
     // E. READ DS18B20
-    // --------------------------------------
-
     dsTemp = dsSensors.getTempCByIndex(0);
 
-
-    // --------------------------------------
     // F. CHECK SENSOR VALIDITY
-    // --------------------------------------
-
     dhtTempValid =
         isfinite(temperature) &&
         temperature >= -40 &&
@@ -335,7 +323,6 @@ void loop() {
         dsTemp >= -55 &&
         dsTemp <= 125;
 
-
     sensorReady = true;
 
     sensorFault =
@@ -343,46 +330,32 @@ void loop() {
         !humidityValid ||
         !dsTempValid;
 
-
-    // --------------------------------------
     // G. TEMPERATURE ALARM
-    // --------------------------------------
-
     bool dhtTemperatureAlarm =
         dhtTempValid &&
         (temperature < MIN_TEMP ||
          temperature > MAX_TEMP);
-
 
     bool dsTemperatureAlarm =
         dsTempValid &&
         (dsTemp < MIN_TEMP ||
          dsTemp > MAX_TEMP);
 
-
     temperatureAlarm =
         dhtTemperatureAlarm ||
         dsTemperatureAlarm;
 
-
-    // --------------------------------------
     // H. DETERMINE SYSTEM ALARM
-    // --------------------------------------
-
     systemAlarm =
         temperatureAlarm ||
         doorAlarm ||
         powerFailure ||
         sensorFault;
 
-
-    // --------------------------------------
     // I. CONTROL LED AND BUZZER
-    // --------------------------------------
-
     applyLocalAlarm();
 
-    // Update the Blynk snapshot and detect new fault / recovery events.
+    // Update the snapshot and detect new fault / recovery events.
     publishMonitorSnapshot();
 
 
@@ -393,9 +366,6 @@ void loop() {
     Serial.println();
     Serial.println("---------- SENSOR READINGS ----------");
 
-
-    // DHT22
-
     Serial.print("DHT22 Temperature: ");
 
     if (dhtTempValid) {
@@ -404,7 +374,6 @@ void loop() {
     } else {
       Serial.println("SENSOR ERROR");
     }
-
 
     Serial.print("Humidity: ");
 
@@ -415,9 +384,6 @@ void loop() {
       Serial.println("SENSOR ERROR");
     }
 
-
-    // DS18B20
-
     Serial.print("DS18B20 Temperature: ");
 
     if (dsTempValid) {
@@ -426,9 +392,6 @@ void loop() {
     } else {
       Serial.println("SENSOR ERROR");
     }
-
-
-    // Door status
 
     Serial.print("Door Status: ");
 
@@ -457,9 +420,6 @@ void loop() {
 
     }
 
-
-    // Power status
-
     Serial.print("Power Status: ");
 
     if (powerFailure) {
@@ -468,13 +428,11 @@ void loop() {
       Serial.println("POWER AVAILABLE");
     }
 
-
     // ======================================
     // 9. ALARM REASONS
     // ======================================
 
     Serial.println("---------- SYSTEM STATUS ----------");
-
 
     if (temperatureAlarm) {
       Serial.println("WARNING: TEMPERATURE OUT OF RANGE");
@@ -496,7 +454,6 @@ void loop() {
       Serial.println("ERROR: SENSOR READING FAILURE");
     }
 
-
     if (systemAlarm) {
 
       Serial.println("SYSTEM STATUS: ALARM ACTIVE");
@@ -511,7 +468,6 @@ void loop() {
 
     }
 
-
     Serial.println("-----------------------------------");
 
   }
@@ -519,15 +475,9 @@ void loop() {
 
   // --------------------------------------
   // J. UPDATE ALARM OUTPUTS
-  // Check current switch states continuously
+  // Door and power are checked every 50 ms,
+  // so the alarm reacts quickly to them.
   // --------------------------------------
-
-  // Temperature and sensor alarms are updated
-  // every 2 seconds, while door and power states
-  // are monitored every 50 milliseconds.
-
-  // The complete alarm output is updated below
-  // using the latest available sensor values.
 
   if (switchUpdated) {
 
@@ -548,11 +498,9 @@ void loop() {
 
 
 // ==========================================
-// 10. LOCAL ALARM OUTPUT HELPER (ADDED)
+// 10. LOCAL ALARM OUTPUT HELPER
 // ==========================================
 
-// The original LED / buzzer behavior is shared by both sections I and J.
-// Only update the output when the alarm state changes.
 void applyLocalAlarm() {
 
   if (systemAlarm == alarmOutput) return;
@@ -577,7 +525,7 @@ void applyLocalAlarm() {
 
 
 // ==========================================
-// 11. BLYNK SNAPSHOT AND FAILURE EVENTS (ADDED)
+// 11. SNAPSHOT AND FAILURE EVENTS
 // ==========================================
 
 void publishMonitorSnapshot() {
@@ -622,7 +570,7 @@ void publishMonitorSnapshot() {
 }
 
 // ==========================================
-// 12. BLYNK CLOUD COMMUNICATION (ADDED)
+// 12. CLOUD COMMUNICATION (Blynk + MQTT)
 // ==========================================
 
 MonitorState readSnapshot(bool& available) {
@@ -668,10 +616,21 @@ void sendEvent(uint8_t event) {
 }
 
 void networkTask(void* parameter) {
+  // Blynk only runs when a real token exists. MQTT always runs.
+  const bool blynkEnabled = strcmp(BLYNK_AUTH_TOKEN, "YOUR_AUTH_TOKEN") != 0;
+
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_SSID, WIFI_PASS, 6);
-  Blynk.config(BLYNK_AUTH_TOKEN, BLYNK_SERVER, BLYNK_PORT);
+  if (blynkEnabled) Blynk.config(BLYNK_AUTH_TOKEN, BLYNK_SERVER, BLYNK_PORT);
+
+  WiFiClient mqttNet;
+  PubSubClient mqtt(mqttNet);
+  mqtt.setServer(MQTT_BROKER, MQTT_PORT);
+  mqtt.setBufferSize(512);
+  mqtt.setSocketTimeout(3);
+  unsigned long lastMqttAttempt = 0;
+  unsigned long lastMqttPublish = 0;
 
   bool wasOnline = false;
   bool attemptedBlynk = false;
@@ -692,14 +651,14 @@ void networkTask(void* parameter) {
         Serial.println("[Cloud] Waiting for WiFi; local monitoring continues.");
         WiFi.reconnect();
       }
-    } else if (!Blynk.connected()) {
+    } else if (blynkEnabled && !Blynk.connected()) {
       if (!attemptedBlynk || now - lastBlynkAttempt >= RECONNECT_INTERVAL) {
         attemptedBlynk = true;
         lastBlynkAttempt = now;
         Serial.println("[Cloud] Connecting to Blynk...");
         Blynk.connect(30000); // Network delays never block the local monitoring loop.
       }
-    } else {
+    } else if (blynkEnabled) {
       Blynk.run();
     }
 
@@ -750,7 +709,6 @@ void networkTask(void* parameter) {
         }
 
         // Send one measurement at a time to avoid flooding Blynk.
-        // Invalid readings are skipped; V6 and the sensor_fault event flag stale data.
         if (!sent && s.ready) {
           for (int i = 0; i < 4; i++) {
             uint8_t bit = 1 << i;
@@ -766,7 +724,45 @@ void networkTask(void* parameter) {
         lastSend = now;
       }
     }
+
+    // ---- MQTT to Node-RED (independent of Blynk) ----
+    unsigned long t = millis();
+    if (WiFi.status() == WL_CONNECTED) {
+      if (!mqtt.connected()) {
+        if (t - lastMqttAttempt >= RECONNECT_INTERVAL) {
+          lastMqttAttempt = t;
+          if (mqtt.connect(MQTT_CLIENT_ID)) Serial.println("[MQTT] Connected");
+          else Serial.println("[MQTT] Connection failed");
+        }
+      } else {
+        mqtt.loop();
+        if (t - lastMqttPublish >= MQTT_INTERVAL) {
+          bool available;
+          MonitorState s = readSnapshot(available);
+          if (available && s.ready) {
+            lastMqttPublish = t;
+            char dhtT[12] = "null", hum[12] = "null", dsT[12] = "null";
+            if (s.dhtTempValid) snprintf(dhtT, sizeof(dhtT), "%.1f", s.temperature);
+            if (s.humidityValid) snprintf(hum, sizeof(hum), "%.1f", s.humidity);
+            if (s.dsTempValid) snprintf(dsT, sizeof(dsT), "%.1f", s.dsTemp);
+            char buf[400];
+            snprintf(buf, sizeof(buf),
+              "{\"fridge_id\":\"FRIDGE_001\",\"dht_temperature\":%s,\"ds18b20_temperature\":%s,"
+              "\"humidity\":%s,\"door\":\"%s\",\"power\":\"%s\","
+              "\"dht_valid\":%s,\"ds18b20_valid\":%s,\"humidity_valid\":%s,\"esp_alarm\":%s}",
+              dhtT, dsT, hum,
+              s.doorOpen ? "open" : "closed",
+              s.powerFailure ? "off" : "on",
+              s.dhtTempValid ? "true" : "false",
+              s.dsTempValid ? "true" : "false",
+              s.humidityValid ? "true" : "false",
+              s.alarm ? "true" : "false");
+            mqtt.publish(MQTT_TOPIC, buf);
+          }
+        }
+      }
+    }
+
     vTaskDelay(pdMS_TO_TICKS(10));
   }
 }
-
