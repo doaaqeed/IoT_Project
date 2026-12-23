@@ -1,0 +1,19 @@
+FRIDGE MONITORING REPORT
+Generated: 2026-12-19T20:36:29.496Z
+Period: 2026-12-19T16:30:46.005Z to 2026-12-19T20:09:16.899Z
+Total readings: 261
+Readings with an invalid sensor value: 0
+DHT22 temperature - min: -40  max: 30.7  avg: 5.98
+DS18B20 temperature - min: -1.1  max: 19.3  avg: 5.38
+Humidity - min: 12  max: 46.5  avg: 37.53
+Door open: 91 readings
+Power off: 29 readings
+Normal: 56 (21.5%)
+Warning: 41 (15.7%)
+Critical: 164 (62.8%)
+Alerts by type (readings, not separate incidents):
+  DOOR_OPEN: 91
+  POWER_FAILURE: 29
+  TEMPERATURE_OUT_OF_RANGE: 142
+  TEMPERATURE_SENSOR_MISMATCH: 74
+
