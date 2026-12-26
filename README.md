@@ -190,16 +190,27 @@ Executed with the ESP32 simulation connected to Node-RED over MQTT. Expected and
 
 ```
 IoT_Project/
-├── sketch.ino          # ESP32 firmware (sensors, local alarm, Blynk, MQTT)
-├── diagram.json        # Wokwi circuit configuration
-├── libraries.txt       # Wokwi library dependencies
-├── wokwi-project.txt   # Wokwi project reference
-├── flows.json          # Exported Node-RED flows (7 tabs)
-├── screenshots/        # Simulation, dashboard and testing evidence
-└── README.md           # Project documentation
+├── sketch.ino                  # ESP32 firmware (sensors, local alarm, Blynk, MQTT)
+├── diagram.json                # Wokwi circuit configuration
+├── libraries.txt               # Wokwi library dependencies
+├── wokwi-project.txt           # Wokwi project reference
+├── flows.json                  # Exported Node-RED flows (7 tabs)
+├── fridge_history.csv          # Example reading log written by the Database flow
+├── fridge_summary.txt          # Example summary produced by the Reports flow
+├── notifications_log.csv       # Example log written by the Notifications flow
+├── Architecture Diagram.pdf    # System architecture diagram
+├── Smart_Medical_Report.pdf    # Full project report
+├── screenshots/                # Simulation, dashboard and testing evidence
+├── .gitignore                  # Keeps secrets.h out of the repository
+└── README.md                   # Project documentation
 ```
 
 `secrets.h` is intentionally not part of the repository.
+
+## Documentation
+
+- [Project report (PDF)](Smart_Medical_Report.pdf)
+- [Architecture diagram (PDF)](Architecture%20Diagram.pdf)
 
 ## Limitations
 
