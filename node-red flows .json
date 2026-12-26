@@ -1,0 +1,1196 @@
+[
+    {
+        "id": "3118d35b1189912d",
+        "type": "tab",
+        "label": "01 - Sensor Input",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "701df99d321de594",
+        "type": "tab",
+        "label": "02 - Data Processing",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b3a95e69483c1ad1",
+        "type": "tab",
+        "label": "03 - Alert Engine",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2428f361acad2eb9",
+        "type": "tab",
+        "label": "04 - Dashboard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "50184bea254f84b5",
+        "type": "tab",
+        "label": "05 - Database",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2898744e461ebc4b",
+        "type": "tab",
+        "label": "06 - Notifications",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "59b2713fa18e82a9",
+        "type": "tab",
+        "label": "07 - Reports",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "681be98e51269add",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "e75b0c5b6df5e49c",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "7fa479cf14f5e383",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "681be98e51269add",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "e75b0c5b6df5e49c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "dbde2a808ee7855e",
+        "type": "ui-group",
+        "name": "Fridge Monitor",
+        "page": "7fa479cf14f5e383",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "ce99f70f31fb234e",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "1730c25a3e4a64db",
+        "type": "inject",
+        "z": "3118d35b1189912d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 240,
+        "y": 280,
+        "wires": [
+            [
+                "c52fd7c94e6dfd70"
+            ]
+        ]
+    },
+    {
+        "id": "c52fd7c94e6dfd70",
+        "type": "function",
+        "z": "3118d35b1189912d",
+        "name": "Create Refrigerator Data",
+        "func": "\n/* SMART MEDICAL REFRIGERATOR\n   Simulated ESP32 Sensor Data\n*/\n\nmsg.payload = {\n    fridge_id: \"FRIDGE_001\",\n\n    // DHT22 Sensor\n    dht_temperature: 5.2,\n    humidity: 45,\n\n    // DS18B20 Sensor\n    ds18b20_temperature: 5.1,\n\n    // Door Sensor\n    door: \"closed\",\n\n    // Power Detection\n    power: \"on\",\n\n    // Sensor validity\n    dht_valid: true,\n    ds18b20_valid: true,\n    humidity_valid: true,\n\n    // Timestamp\n    timestamp: new Date().toISOString()\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 280,
+        "wires": [
+            [
+                "b7ace3d27d7391e8"
+            ]
+        ]
+    },
+    {
+        "id": "b7ace3d27d7391e8",
+        "type": "debug",
+        "z": "3118d35b1189912d",
+        "name": "Display Sensor Data",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "80f95a03a646ce3c",
+        "type": "link out",
+        "z": "3118d35b1189912d",
+        "name": "To Processing",
+        "mode": "link",
+        "links": [
+            "fc52a4725a24fae1"
+        ],
+        "x": 915,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "e13d9935e52b8365",
+        "type": "mqtt in",
+        "z": "3118d35b1189912d",
+        "name": "",
+        "topic": "fridge-project-2026/FRIDGE_001/sensors",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "ce99f70f31fb234e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 600,
+        "y": 140,
+        "wires": [
+            [
+                "b9671e73c57236f9",
+                "bd777e59870cb8e8"
+            ]
+        ]
+    },
+    {
+        "id": "b9671e73c57236f9",
+        "type": "function",
+        "z": "3118d35b1189912d",
+        "name": "Add Timestamp",
+        "func": "msg.payload.timestamp = new Date().toISOString();\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 200,
+        "wires": [
+            [
+                "80f95a03a646ce3c"
+            ]
+        ]
+    },
+    {
+        "id": "bd777e59870cb8e8",
+        "type": "debug",
+        "z": "3118d35b1189912d",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "52be446ec9978ca7",
+        "type": "debug",
+        "z": "701df99d321de594",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 480,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "8573d1429ec87909",
+        "type": "function",
+        "z": "701df99d321de594",
+        "name": "Validate & Analyze Data",
+        "func": "\n/* =================================\n   DATA PROCESSING\n   Smart Medical Refrigerator\n================================= */\n\nconst data = msg.payload;\n\n// 1. Temperature limits (demo values)\nconst MIN_TEMP = 2;\nconst MAX_TEMP = 8;\n\n// 2. Initialize alerts\nlet alerts = [];\n\n// 3. Validate input structure\nif (!data || typeof data !== \"object\") {\n    node.error(\"Invalid sensor message\", msg);\n    return null;\n}\n\n// 4. Validate temperature readings\nconst dhtValid =\n    data.dht_valid === true &&\n    Number.isFinite(data.dht_temperature);\n\nconst dsValid =\n    data.ds18b20_valid === true &&\n    Number.isFinite(data.ds18b20_temperature);\n\n// 5. Validate humidity\nconst humidityValid =\n    data.humidity_valid === true &&\n    Number.isFinite(data.humidity) &&\n    data.humidity >= 0 &&\n    data.humidity <= 100;\n\n// 6. Detect sensor faults\nif (!dhtValid) {\n    alerts.push(\"DHT22_SENSOR_ERROR\");\n}\n\nif (!dsValid) {\n    alerts.push(\"DS18B20_SENSOR_ERROR\");\n}\n\nif (!humidityValid) {\n    alerts.push(\"HUMIDITY_SENSOR_ERROR\");\n}\n\n// 7. Check temperature range\nlet temperatureAlarm = false;\n\nif (dhtValid) {\n    if (\n        data.dht_temperature < MIN_TEMP ||\n        data.dht_temperature > MAX_TEMP\n    ) {\n        temperatureAlarm = true;\n    }\n}\n\nif (dsValid) {\n    if (\n        data.ds18b20_temperature < MIN_TEMP ||\n        data.ds18b20_temperature > MAX_TEMP\n    ) {\n        temperatureAlarm = true;\n    }\n}\n\nif (temperatureAlarm) {\n    alerts.push(\"TEMPERATURE_OUT_OF_RANGE\");\n}\n\n// 8. Check door\nif (data.door === \"open\") {\n    alerts.push(\"DOOR_OPEN\");\n} else if (data.door !== \"closed\") {\n    alerts.push(\"DOOR_SENSOR_ERROR\");\n}\n\n// 9. Check power\nif (data.power === \"off\") {\n    alerts.push(\"POWER_FAILURE\");\n} else if (data.power !== \"on\") {\n    alerts.push(\"POWER_SENSOR_ERROR\");\n}\n\n// 10. Compare temperature sensors\nlet sensorDifference = null;\n\nif (dhtValid && dsValid) {\n    sensorDifference = Math.abs(\n        data.dht_temperature -\n        data.ds18b20_temperature\n    );\n\n    if (sensorDifference > 1.5) {\n        alerts.push(\"TEMPERATURE_SENSOR_MISMATCH\");\n    }\n}\n\n// 11. Determine overall status\nlet status = \"normal\";\n\nconst criticalAlerts = [\n    \"TEMPERATURE_OUT_OF_RANGE\",\n    \"POWER_FAILURE\",\n    \"DHT22_SENSOR_ERROR\",\n    \"DS18B20_SENSOR_ERROR\",\n    \"HUMIDITY_SENSOR_ERROR\",\n    \"DOOR_SENSOR_ERROR\",\n    \"POWER_SENSOR_ERROR\"\n];\n\nif (alerts.some(a => criticalAlerts.includes(a))) {\n    status = \"critical\";\n} else if (alerts.length > 0) {\n    status = \"warning\";\n}\n\n// 12. Build processing result\ndata.sensor_health =\n    dhtValid && dsValid && humidityValid\n        ? \"healthy\"\n        : \"fault\";\n\ndata.temperature_difference = sensorDifference;\n\ndata.status = status;\n\ndata.alerts = alerts;\n\ndata.processed_at = new Date().toISOString();\n\n// 13. Send result\nmsg.payload = data;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 230,
+        "y": 320,
+        "wires": [
+            [
+                "52be446ec9978ca7",
+                "d951d47b9c28ca3e"
+            ]
+        ]
+    },
+    {
+        "id": "264997a55c257479",
+        "type": "inject",
+        "z": "701df99d321de594",
+        "name": "Test Sensor Input",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{   \"fridge_id\": \"FRIDGE_001\",   \"dht_temperature\": 5.2,   \"ds18b20_temperature\": 5.1,   \"humidity\": 45,   \"door\": \"closed\",   \"power\": \"on\",   \"dht_valid\": true,   \"ds18b20_valid\": true,   \"humidity_valid\": true,   \"timestamp\": \"2026-12-16T11:31:33Z\" }",
+        "payloadType": "json",
+        "x": 180,
+        "y": 220,
+        "wires": [
+            [
+                "8573d1429ec87909"
+            ]
+        ]
+    },
+    {
+        "id": "fc52a4725a24fae1",
+        "type": "link in",
+        "z": "701df99d321de594",
+        "name": "From Sensors",
+        "links": [
+            "80f95a03a646ce3c"
+        ],
+        "x": 195,
+        "y": 480,
+        "wires": [
+            [
+                "8573d1429ec87909"
+            ]
+        ]
+    },
+    {
+        "id": "d951d47b9c28ca3e",
+        "type": "link out",
+        "z": "701df99d321de594",
+        "name": "To Alerts",
+        "mode": "link",
+        "links": [
+            "a68323649fe5158e",
+            "576176f39de37c35",
+            "2487de160e7723a6"
+        ],
+        "x": 335,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "8b95809cdaa8018c",
+        "type": "inject",
+        "z": "b3a95e69483c1ad1",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"fridge_id\":\"FRIDGE_001\",\"door\":\"closed\",\"power\":\"on\",\"status\":\"normal\",\"alerts\":[]}",
+        "payloadType": "json",
+        "x": 230,
+        "y": 280,
+        "wires": [
+            [
+                "2ca6a0e1c62e7265"
+            ]
+        ]
+    },
+    {
+        "id": "98a472a1cb088d2b",
+        "type": "debug",
+        "z": "b3a95e69483c1ad1",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 420,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "2ca6a0e1c62e7265",
+        "type": "function",
+        "z": "b3a95e69483c1ad1",
+        "name": "Manage Alerts",
+        "func": "\n/* =====================================\n   SMART MEDICAL REFRIGERATOR\n   ALERT ENGINE\n===================================== */\n\nconst data = msg.payload;\n\n// 1. Validate input\nif (!data || typeof data !== \"object\") {\n    node.error(\"Invalid data received\", msg);\n    return null;\n}\n\n// 2. Get current active alerts\nlet activeAlerts = flow.get(\"activeAlerts\") || {};\n\n// 3. Get current time\nconst now = Date.now();\n\n// 4. Prepare new alert events\nlet newAlerts = [];\nlet resolvedAlerts = [];\n\n// 5. Define alert conditions\nlet conditions = [];\n\n// Temperature alert\nif (data.alerts.includes(\"TEMPERATURE_OUT_OF_RANGE\")) {\n    conditions.push({\n        code: \"TEMPERATURE_OUT_OF_RANGE\",\n        severity: \"critical\",\n        message: \"Temperature is outside 2-8°C\"\n    });\n}\n\n// Power alert\nif (data.alerts.includes(\"POWER_FAILURE\")) {\n    conditions.push({\n        code: \"POWER_FAILURE\",\n        severity: \"critical\",\n        message: \"Refrigerator power failure\"\n    });\n}\n\n// Sensor errors\nif (data.alerts.includes(\"DHT22_SENSOR_ERROR\")) {\n    conditions.push({\n        code: \"DHT22_SENSOR_ERROR\",\n        severity: \"critical\",\n        message: \"DHT22 sensor is not working\"\n    });\n}\n\nif (data.alerts.includes(\"DS18B20_SENSOR_ERROR\")) {\n    conditions.push({\n        code: \"DS18B20_SENSOR_ERROR\",\n        severity: \"critical\",\n        message: \"DS18B20 sensor is not working\"\n    });\n}\n\nif (data.alerts.includes(\"HUMIDITY_SENSOR_ERROR\")) {\n    conditions.push({\n        code: \"HUMIDITY_SENSOR_ERROR\",\n        severity: \"critical\",\n        message: \"Humidity sensor error\"\n    });\n}\n\nconst extraAlerts = {\n    TEMPERATURE_SENSOR_MISMATCH: [\"warning\", \"Temperature sensors readings differ\"],\n    DOOR_SENSOR_ERROR: [\"critical\", \"Door sensor error\"],\n    POWER_SENSOR_ERROR: [\"critical\", \"Power sensor error\"]\n};\n\nfor (const [code, [severity, message]] of Object.entries(extraAlerts)) {\n    if (data.alerts.includes(code)) {\n        conditions.push({ code, severity, message });\n    }\n}\n// Door alert: 30-second grace period\nif (data.door === \"open\") {\n\n    if (!activeAlerts.DOOR_OPEN) {\n        activeAlerts.DOOR_OPEN = {\n            code: \"DOOR_OPEN\",\n            startedAt: now,\n            triggered: false\n        };\n    }\n\n    const duration = now - activeAlerts.DOOR_OPEN.startedAt;\n\n    if (duration >= 30000 && !activeAlerts.DOOR_OPEN.triggered) {\n        activeAlerts.DOOR_OPEN.triggered = true;\n\n        newAlerts.push({\n            code: \"DOOR_OPEN\",\n            severity: \"warning\",\n            message: \"Door has been open for more than 30 seconds\",\n            startedAt: new Date(\n                activeAlerts.DOOR_OPEN.startedAt\n            ).toISOString(),\n            triggeredAt: new Date(now).toISOString()\n        });\n    }\n\n} else if (data.door === \"closed\") {\n\n    if (activeAlerts.DOOR_OPEN) {\n\n        const duration = Math.floor(\n            (now - activeAlerts.DOOR_OPEN.startedAt) / 1000\n        );\n\n        if (activeAlerts.DOOR_OPEN.triggered) {\n            resolvedAlerts.push({\n                code: \"DOOR_OPEN\",\n                duration_seconds: duration,\n                endedAt: new Date(now).toISOString()\n            });\n        }\n\n        delete activeAlerts.DOOR_OPEN;\n    }\n}\n\n// 6. Handle other alert types\nfor (const condition of conditions) {\n\n    const code = condition.code;\n\n    if (!activeAlerts[code]) {\n\n        activeAlerts[code] = {\n            code: code,\n            severity: condition.severity,\n            message: condition.message,\n            startedAt: now\n        };\n\n        newAlerts.push({\n            code: code,\n            severity: condition.severity,\n            message: condition.message,\n            startedAt: new Date(now).toISOString()\n        });\n    }\n}\n\n// 7. Resolve alerts that are no longer active\nconst currentCodes = conditions.map(item => item.code);\n\nfor (const code of Object.keys(activeAlerts)) {\n\n    if (code === \"DOOR_OPEN\") {\n        continue;\n    }\n\n    if (!currentCodes.includes(code)) {\n\n        const startedAt = activeAlerts[code].startedAt;\n\n        resolvedAlerts.push({\n            code: code,\n            duration_seconds: Math.floor(\n                (now - startedAt) / 1000\n            ),\n            endedAt: new Date(now).toISOString()\n        });\n\n        delete activeAlerts[code];\n    }\n}\n\n// 8. Save active alerts\nflow.set(\"activeAlerts\", activeAlerts);\n\n// 9. Build output\nmsg.payload = {\n    fridge_id: data.fridge_id,\n    status: data.status,\n    active_alerts: Object.values(activeAlerts),\n    new_alerts: newAlerts,\n    resolved_alerts: resolvedAlerts,\n    checked_at: new Date(now).toISOString()\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 320,
+        "wires": [
+            [
+                "98a472a1cb088d2b",
+                "10c764b66fbe29eb"
+            ]
+        ]
+    },
+    {
+        "id": "a68323649fe5158e",
+        "type": "link in",
+        "z": "b3a95e69483c1ad1",
+        "name": "From Processing",
+        "links": [
+            "d951d47b9c28ca3e"
+        ],
+        "x": 185,
+        "y": 480,
+        "wires": [
+            [
+                "2ca6a0e1c62e7265"
+            ]
+        ]
+    },
+    {
+        "id": "10c764b66fbe29eb",
+        "type": "link out",
+        "z": "b3a95e69483c1ad1",
+        "name": "To Notifications",
+        "mode": "link",
+        "links": [
+            "7314ef0d0ff29015"
+        ],
+        "x": 565,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "576176f39de37c35",
+        "type": "link in",
+        "z": "2428f361acad2eb9",
+        "name": "From Data",
+        "links": [
+            "d951d47b9c28ca3e"
+        ],
+        "x": 235,
+        "y": 380,
+        "wires": [
+            [
+                "8ab22068a4f38448",
+                "1328c61ee14b1a01",
+                "1e0d854ac16fc4df",
+                "c7a6cbea637be6aa"
+            ]
+        ]
+    },
+    {
+        "id": "8ab22068a4f38448",
+        "type": "function",
+        "z": "2428f361acad2eb9",
+        "name": "Split Readings",
+        "func": "const d = msg.payload;\nreturn [\n    { payload: d.dht_temperature },\n    { payload: d.ds18b20_temperature },\n    { payload: d.humidity }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 420,
+        "wires": [
+            [
+                "9491cb115ba93851"
+            ],
+            [
+                "0580d63142e26086"
+            ],
+            [
+                "a766c39ae9104ac3"
+            ]
+        ]
+    },
+    {
+        "id": "0580d63142e26086",
+        "type": "ui-gauge",
+        "z": "2428f361acad2eb9",
+        "name": "",
+        "group": "dbde2a808ee7855e",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "DS18B20 °C",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#d6685c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2",
+                "color": "#04ff00",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "8.1",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "15",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 650,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9491cb115ba93851",
+        "type": "ui-gauge",
+        "z": "2428f361acad2eb9",
+        "name": "",
+        "group": "dbde2a808ee7855e",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "DHT22 °C",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#d65c5c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2",
+                "color": "#11ff00",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "8.1",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "15",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 650,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a766c39ae9104ac3",
+        "type": "ui-gauge",
+        "z": "2428f361acad2eb9",
+        "name": "",
+        "group": "dbde2a808ee7855e",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity %",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 590,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1328c61ee14b1a01",
+        "type": "function",
+        "z": "2428f361acad2eb9",
+        "name": "Split Status",
+        "func": "const d = msg.payload;\nconst icons = { normal: \"🟢\", warning: \"🟡\", critical: \"🔴\" };\n\nreturn [\n    { payload: (icons[d.status] || \"⚪\") + \" \" + d.status.toUpperCase() },\n    { payload: d.door === \"open\" ? \"🔓 OPEN\" : \"🔒 CLOSED\" },\n    { payload: d.power === \"on\" ? \"⚡ ON\" : \"❌ OFF\" }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 140,
+        "wires": [
+            [
+                "274355884b67c593"
+            ],
+            [
+                "8e3fe1bf46955891"
+            ],
+            [
+                "d76981c96ced080c"
+            ]
+        ]
+    },
+    {
+        "id": "274355884b67c593",
+        "type": "ui-text",
+        "z": "2428f361acad2eb9",
+        "group": "dbde2a808ee7855e",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "System Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 620,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "d76981c96ced080c",
+        "type": "ui-text",
+        "z": "2428f361acad2eb9",
+        "group": "dbde2a808ee7855e",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Power",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 590,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "8e3fe1bf46955891",
+        "type": "ui-text",
+        "z": "2428f361acad2eb9",
+        "group": "dbde2a808ee7855e",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Door",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 610,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "1e0d854ac16fc4df",
+        "type": "function",
+        "z": "2428f361acad2eb9",
+        "name": "Chart Data",
+        "func": "const d = msg.payload;\nreturn [[\n    { topic: \"DHT22\", payload: d.dht_temperature },\n    { topic: \"DS18B20\", payload: d.ds18b20_temperature }\n]];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 500,
+        "wires": [
+            [
+                "0ef141d3e50b4efa"
+            ]
+        ]
+    },
+    {
+        "id": "0ef141d3e50b4efa",
+        "type": "ui-chart",
+        "z": "2428f361acad2eb9",
+        "group": "dbde2a808ee7855e",
+        "name": "",
+        "label": "Temperature History",
+        "order": 8,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 540,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c7a6cbea637be6aa",
+        "type": "function",
+        "z": "2428f361acad2eb9",
+        "name": "Alert List",
+        "func": "const d = msg.payload;\nconst names = {\n    TEMPERATURE_OUT_OF_RANGE: \"🌡️ Temperature out of range\",\n    DOOR_OPEN: \"🚪 Door open > 30 sec\",\n    POWER_FAILURE: \"⚡ Power failure\",\n    HIGH_TEMPERATURE: \"🔥 High temperature\",\n    LOW_TEMPERATURE: \"❄️ Low temperature\",\n    TEMPERATURE_SENSOR_MISMATCH: \"⚠️ Sensors differ\",\n    DOOR_SENSOR_ERROR: \"🔧 Door sensor error\",\n    POWER_SENSOR_ERROR: \"🔧 Power sensor error\"\n};\n\nconst list = (d.alerts || []).map(code => names[code] || code);\n\nreturn {\n    payload: list.length ? list.join(\" | \") : \"✅ No active alerts\"\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 280,
+        "wires": [
+            [
+                "32629dec20a8d13a"
+            ]
+        ]
+    },
+    {
+        "id": "32629dec20a8d13a",
+        "type": "ui-text",
+        "z": "2428f361acad2eb9",
+        "group": "dbde2a808ee7855e",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Active Alerts",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 650,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "2487de160e7723a6",
+        "type": "link in",
+        "z": "50184bea254f84b5",
+        "name": "From Data",
+        "links": [
+            "d951d47b9c28ca3e"
+        ],
+        "x": 215,
+        "y": 380,
+        "wires": [
+            [
+                "a3c0a5860f1adcd5"
+            ]
+        ]
+    },
+    {
+        "id": "a3c0a5860f1adcd5",
+        "type": "function",
+        "z": "50184bea254f84b5",
+        "name": "Format Record",
+        "func": "const d = msg.payload;\n\nconst row = [\n    d.timestamp,\n    d.dht_temperature,\n    d.ds18b20_temperature,\n    d.humidity,\n    d.door,\n    d.power,\n    d.status,\n    (d.alerts || []).join(\";\")\n].join(\",\");\n\nmsg.payload = row;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 360,
+        "wires": [
+            [
+                "d3847a2d30121e08"
+            ]
+        ]
+    },
+    {
+        "id": "d3847a2d30121e08",
+        "type": "file",
+        "z": "50184bea254f84b5",
+        "name": "",
+        "filename": "C:\\Users\\rawaa\\Documents\\fridge_history.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 770,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7314ef0d0ff29015",
+        "type": "link in",
+        "z": "2898744e461ebc4b",
+        "name": "From Alerts",
+        "links": [
+            "10c764b66fbe29eb"
+        ],
+        "x": 255,
+        "y": 340,
+        "wires": [
+            [
+                "6982706a8de0758c"
+            ]
+        ]
+    },
+    {
+        "id": "6982706a8de0758c",
+        "type": "function",
+        "z": "2898744e461ebc4b",
+        "name": "Build Notification",
+        "func": "const d = msg.payload;\nconst out = [];\n\nfor (const a of (d.new_alerts || [])) {\n    out.push({\n        topic: \"🚨 New Alert: \" + a.code,\n        payload: a.message,\n        color: a.severity === \"critical\" ? \"red\" : \"orange\",\n        log: [d.checked_at, \"NEW\", a.code, a.severity, a.message].join(\",\")\n    });\n}\n\nfor (const a of (d.resolved_alerts || [])) {\n    out.push({\n        topic: \"✅ Alert Cleared: \" + a.code,\n        payload: \"Lasted \" + a.duration_seconds + \" seconds\",\n        color: \"green\",\n        log: [d.checked_at, \"RESOLVED\", a.code, \"\", \"duration=\" + a.duration_seconds + \"s\"].join(\",\")\n    });\n}\n\n// ما نبعث شي إذا ما في إنذار جديد أو منتهي\nreturn out.length ? [out] : null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 340,
+        "wires": [
+            [
+                "f0ee5d3761c8b6e1",
+                "a5eb41bb550df850"
+            ]
+        ]
+    },
+    {
+        "id": "f0ee5d3761c8b6e1",
+        "type": "ui-notification",
+        "z": "2898744e461ebc4b",
+        "ui": "681be98e51269add",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "10",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 610,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a5eb41bb550df850",
+        "type": "function",
+        "z": "2898744e461ebc4b",
+        "name": "Log Line",
+        "func": "msg.payload = msg.log;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 360,
+        "wires": [
+            [
+                "c0f808cd330b9a11"
+            ]
+        ]
+    },
+    {
+        "id": "c0f808cd330b9a11",
+        "type": "file",
+        "z": "2898744e461ebc4b",
+        "name": "",
+        "filename": "C:\\Users\\rawaa\\Documents\\notifications_log.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 820,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d0cd2be22e3a1938",
+        "type": "inject",
+        "z": "59b2713fa18e82a9",
+        "name": "Generate Report",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 260,
+        "y": 300,
+        "wires": [
+            [
+                "0a33dc899810a3d6"
+            ]
+        ]
+    },
+    {
+        "id": "0a33dc899810a3d6",
+        "type": "file in",
+        "z": "59b2713fa18e82a9",
+        "name": "",
+        "filename": "C:\\Users\\rawaa\\Documents\\fridge_history.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 690,
+        "y": 320,
+        "wires": [
+            [
+                "2dc971c5b30f0ec4"
+            ]
+        ]
+    },
+    {
+        "id": "2dc971c5b30f0ec4",
+        "type": "function",
+        "z": "59b2713fa18e82a9",
+        "name": "Summarize",
+        "func": "// Optional: only count readings from this time on (UTC, ISO format).\n// Leave \"\" to include everything in the file.\nlet REPORT_FROM = \"2026-12-19T16:30:00Z\";\n\nconst lines = String(msg.payload).split(\"\\n\").map(l => l.trim()).filter(Boolean);\n\nconst newStat = () => ({ c: 0, min: Infinity, max: -Infinity, sum: 0 });\nconst add = (s, v) => {\n    s.c++; s.sum += v;\n    if (v < s.min) s.min = v;\n    if (v > s.max) s.max = v;\n};\nconst show = s => s.c\n    ? \"min: \" + s.min + \"  max: \" + s.max + \"  avg: \" + (s.sum / s.c).toFixed(2)\n    : \"no valid readings\";\n\nconst dht = newStat(), ds = newStat(), hum = newStat();\nconst status = { normal: 0, warning: 0, critical: 0 };\nconst alerts = {};\nlet n = 0, invalidRows = 0, doorOpen = 0, powerOff = 0;\nlet first = null, last = null;\n\nfor (const l of lines) {\n    const c = l.split(\",\");\n    if (c[0] === \"timestamp\" || c.length < 7) continue;\n    if (!c[0].startsWith(\"20\")) continue;\n    if (REPORT_FROM && c[0] < REPORT_FROM) continue;\n\n    n++;\n    if (!first) first = c[0];\n    last = c[0];\n\n    const t1 = parseFloat(c[1]);\n    const t2 = parseFloat(c[2]);\n    const h = parseFloat(c[3]);\n\n    if (isNaN(t1) || isNaN(t2) || isNaN(h)) invalidRows++;\n    if (!isNaN(t1)) add(dht, t1);\n    if (!isNaN(t2)) add(ds, t2);\n    if (!isNaN(h)) add(hum, h);\n\n    if (c[4] === \"open\") doorOpen++;\n    if (c[5] === \"off\") powerOff++;\n    if (status[c[6]] !== undefined) status[c[6]]++;\n\n    if (c[7]) {\n        for (const code of c[7].split(\";\")) {\n            if (code) alerts[code] = (alerts[code] || 0) + 1;\n        }\n    }\n}\n\nconst pct = v => n ? (100 * v / n).toFixed(1) + \"%\" : \"0%\";\n\nlet r = \"FRIDGE MONITORING REPORT\\n\";\nr += \"Generated: \" + new Date().toISOString() + \"\\n\";\nr += \"Period: \" + (first || \"-\") + \" to \" + (last || \"-\") + \"\\n\";\nr += \"Total readings: \" + n + \"\\n\";\nr += \"Readings with an invalid sensor value: \" + invalidRows + \"\\n\";\nr += \"DHT22 temperature - \" + show(dht) + \"\\n\";\nr += \"DS18B20 temperature - \" + show(ds) + \"\\n\";\nr += \"Humidity - \" + show(hum) + \"\\n\";\nr += \"Door open: \" + doorOpen + \" readings\\n\";\nr += \"Power off: \" + powerOff + \" readings\\n\";\nr += \"Normal: \" + status.normal + \" (\" + pct(status.normal) + \")\\n\";\nr += \"Warning: \" + status.warning + \" (\" + pct(status.warning) + \")\\n\";\nr += \"Critical: \" + status.critical + \" (\" + pct(status.critical) + \")\\n\";\nr += \"Alerts by type (readings, not separate incidents):\\n\";\nfor (const [k, v] of Object.entries(alerts)) r += \"  \" + k + \": \" + v + \"\\n\";\n\nmsg.payload = r;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 460,
+        "wires": [
+            [
+                "684148046dfb2b67",
+                "2b40057cf9375309"
+            ]
+        ]
+    },
+    {
+        "id": "684148046dfb2b67",
+        "type": "debug",
+        "z": "59b2713fa18e82a9",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "2b40057cf9375309",
+        "type": "file",
+        "z": "59b2713fa18e82a9",
+        "name": "",
+        "filename": "C:\\Users\\rawaa\\Documents\\fridge_summary.txt",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 980,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4aa7618cff8875f7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.40.1"
+        }
+    }
+]
